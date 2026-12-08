@@ -1,0 +1,90 @@
+<?xml version="1.0"?>
+<!-- Otomatik üretildi: obruk_izleme generate_worlds (t0) -->
+<sdf version="1.9">
+  <world name="obruk_t0">
+    <physics name="1ms" type="ignore">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <plugin filename="gz-sim-imu-system" name="gz::sim::systems::Imu"/>
+    <plugin filename="gz-sim-navsat-system" name="gz::sim::systems::NavSat"/>
+
+    <scene>
+      <ambient>0.55 0.55 0.58 1</ambient>
+      <background>0.70 0.80 0.93 1</background>
+      <grid>false</grid>
+      <shadows>true</shadows>
+      <sky></sky>
+    </scene>
+
+    <spherical_coordinates>
+      <surface_model>EARTH_WGS84</surface_model>
+      <world_frame_orientation>ENU</world_frame_orientation>
+      <latitude_deg>37.715</latitude_deg>
+      <longitude_deg>33.55</longitude_deg>
+      <elevation>1000.0</elevation>
+      <heading_deg>0</heading_deg>
+    </spherical_coordinates>
+
+    <!-- Öğleden sonra güneşi: obruk duvarlarında belirgin gölge -->
+    <light type="directional" name="gunes">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 150 0 0 0</pose>
+      <diffuse>1.0 0.96 0.88 1</diffuse>
+      <specular>0.25 0.25 0.22 1</specular>
+      <direction>-0.55 0.35 -0.75</direction>
+    </light>
+
+    <!-- Güvenlik zemini: arazi çarpışmasız olduğu için pist dışına inişte
+         aracın sonsuza düşmesini engeller. -->
+    <model name="guvenlik_zemini">
+      <static>true</static>
+      <pose>0 0 -2.0 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><plane><normal>0 0 1</normal><size>2000 2000</size></plane></geometry></collision>
+      </link>
+    </model>
+
+    <model name="kalkis_pisti">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>6 6 0.04</size></box></geometry></collision>
+        <visual name="v">
+          <geometry><box><size>6 6 0.04</size></box></geometry>
+          <material><ambient>0.45 0.45 0.45 1</ambient><diffuse>0.55 0.55 0.53 1</diffuse></material>
+        </visual>
+        <visual name="h1"><pose>-0.7 0 0.021 0 0 0</pose><geometry><box><size>0.3 2.4 0.002</size></box></geometry>
+          <material><ambient>0.9 0.9 0.9 1</ambient><diffuse>0.95 0.95 0.95 1</diffuse></material></visual>
+        <visual name="h2"><pose>0.7 0 0.021 0 0 0</pose><geometry><box><size>0.3 2.4 0.002</size></box></geometry>
+          <material><ambient>0.9 0.9 0.9 1</ambient><diffuse>0.95 0.95 0.95 1</diffuse></material></visual>
+        <visual name="h3"><pose>0 0 0.021 0 0 0</pose><geometry><box><size>1.1 0.3 0.002</size></box></geometry>
+          <material><ambient>0.9 0.9 0.9 1</ambient><diffuse>0.95 0.95 0.95 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <include>
+      <uri>model://konya_arazi_t0</uri>
+      <name>arazi</name>
+      <pose>0 0 0 0 0 0</pose>
+    </include>
+
+    <include>
+      <uri>model://konya_cevre</uri>
+      <name>cevre</name>
+      <pose>0 0 0 0 0 0</pose>
+    </include>
+
+    <include>
+      <uri>model://iris_obruk</uri>
+      <name>iris</name>
+      <pose degrees="true">0 0 0.215 0 0 90</pose>
+    </include>
+  </world>
+</sdf>

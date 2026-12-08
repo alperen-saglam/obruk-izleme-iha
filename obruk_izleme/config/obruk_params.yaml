@@ -1,0 +1,34 @@
+# İki düğümün ortak alan tanımı scenario.yaml'daki 'survey' ile aynı olmalı.
+survey_mission:
+  ros__parameters:
+    altitude: 40.0           # [m] ev konumuna göre
+    lane_spacing: 40.0       # [m] LiDAR şeridi ~56 m -> %30 bindirme
+    overrun: 15.0            # [m] şerit uçlarında taşma
+    x_min: -100.0
+    x_max: 100.0
+    y_min: 0.0
+    y_max: 200.0
+    acceptance_radius: 2.0
+    wp_timeout: 120.0
+    auto_start: true         # false: 'ros2 service call /survey_mission/start std_srvs/srv/Trigger'
+    save_service: /dem_builder/save
+
+dem_builder:
+  ros__parameters:
+    output_dir: ~/obruk_veri
+    resolution: 1.0
+    x_min: -100.0
+    x_max: 100.0
+    y_min: 0.0
+    y_max: 200.0
+    mount_xyz: [0.0, 0.0, -0.08]       # models/iris_obruk lidar_link pozu ile aynı
+    mount_rpy: [0.0, 1.5707963, 0.0]
+    min_range: 1.0
+    max_range: 120.0
+    max_tilt_deg: 15.0
+    max_yaw_rate_dps: 20.0             # hızlı dönüşte ölçümü atla
+    pose_tolerance: 0.10
+    record_always: false
+    cloud_topic: /obruk/lidar/points
+    pose_topic: /mavros/local_position/pose
+    recording_topic: /obruk/recording

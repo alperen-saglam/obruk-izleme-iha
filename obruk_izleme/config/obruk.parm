@@ -1,0 +1,19 @@
+# Obruk tarama gorevi icin ArduCopter parametreleri (gazebo-iris.parm uzerine eklenir)
+# (Yorumlar ayri satirda tutuldu; bazi ArduPilot surumleri satir sonu yorumu kabul etmez.)
+#
+# Yatay hiz 6 m/s ve ivme: LiDAR nokta yogunlugu ile ucus suresi arasindaki denge
+WPNAV_SPEED 600
+WPNAV_ACCEL 250
+# Eve donus irtifasi 40 m
+RTL_ALT 4000
+# Geofence: maks irtifa (1) + daire (2) = 3; ihlalde RTL (FENCE_ACTION 1)
+# Tarama alaninin en uzak noktasi evden ~240 m
+FENCE_ENABLE 1
+FENCE_TYPE 3
+FENCE_ALT_MAX 70
+FENCE_RADIUS 300
+FENCE_MARGIN 5
+FENCE_ACTION 1
+# Batarya failsafe testi icin (SITL batarya simulasyonu acikken) asagidakileri acin:
+# BATT_FS_LOW_ACT 2
+# BATT_LOW_VOLT 10.5

@@ -1,0 +1,83 @@
+# Obruk izleme simülasyon senaryosu
+# Koordinatlar yerel ENU (x: doğu, y: kuzey, z: yukarı), metre.
+# Orijin = kalkış pisti = ArduPilot ev konumu (home).
+
+origin:            # Karapınar civarı (yaklaşık) - SITL -l parametresiyle aynı olmalı
+  lat: 37.7150
+  lon: 33.5500
+  alt: 1000.0
+
+terrain:
+  x_min: -130.0
+  x_max: 130.0
+  y_min: -30.0
+  y_max: 230.0
+  resolution: 1.0          # mesh ızgara aralığı [m]
+  slope: [0.002, -0.001]   # ova eğimi [m/m] (dx, dy)
+  undulation_amp: 0.5      # hafif dalgalanma genliği [m]
+  seed: 42
+  pad_radius: 12.0         # kalkış pisti çevresi düzleştirme yarıçapı [m]
+
+survey:                    # taranacak alan (görev + DEM ızgarası)
+  x_min: -100.0
+  x_max: 100.0
+  y_min: 0.0
+  y_max: 200.0
+
+# Riskli altyapı (değişim tespitinde yakınlık riskini artırır).
+# Gerçekte belediye/Karayolları CBS katmanından gelir.
+assets:
+  - name: Karapınar köy yolu
+    type: road
+    points: [[-130.0, 120.0], [130.0, 95.0]]
+  - name: KOSKİ isale hattı
+    type: pipeline
+    points: [[-80.0, -30.0], [-60.0, 230.0]]
+
+# Arazideki oluşumlar. t0 = ilk uçuş, t1 = sonraki uçuş. null = o dönemde yok.
+# t0 ile t1 aynıysa oluşum 'stabil' sayılır: alarm üretmemelidir.
+# water: göl seviyesi (derinliğin kesri, yalnız görsel; LiDAR su yüzeyini görür)
+# cracks: yüzeyde gerilme çatlakları (yalnız doku)
+features:
+  - name: obruk_A
+    description: Bilinen büyük obruk, çapı genişliyor
+    type: collapse
+    center: [40.0, 140.0]
+    t0: {radius: 15.0, depth: 12.0}
+    t1: {radius: 16.5, depth: 13.0, cracks: true}
+  - name: obruk_B
+    description: Yeni oluşan obruk
+    type: collapse
+    center: [-50.0, 80.0]
+    t0: null
+    t1: {radius: 4.5, depth: 6.0}
+  - name: cokme_C
+    description: Henüz göçmemiş, yavaş tasman (erken uyarı hedefi)
+    type: subsidence
+    center: [-25.0, 165.0]
+    t0: null
+    t1: {sigma: 7.0, depth: 0.35, cracks: true}
+  - name: dolgu_D
+    description: Saman balyası / hafriyat yığını (pozitif değişim, alarm üretmemeli)
+    type: mound
+    center: [60.0, 40.0]
+    t0: null
+    t1: {radius: 3.0, height: 1.5}
+  - name: obruk_E
+    description: Eski, içi su dolu büyük obruk (stabil)
+    type: collapse
+    center: [70.0, 180.0]
+    t0: {radius: 13.0, depth: 16.0, water: 0.55}
+    t1: {radius: 13.0, depth: 16.0, water: 0.55}
+  - name: obruk_F
+    description: Eski, kuru küçük obruk (stabil)
+    type: collapse
+    center: [-10.0, 45.0]
+    t0: {radius: 6.0, depth: 8.0}
+    t1: {radius: 6.0, depth: 8.0}
+  - name: obruk_G
+    description: Tarama alanı dışında eski obruk (yalnız görsel)
+    type: collapse
+    center: [112.0, 212.0]
+    t0: {radius: 9.0, depth: 10.0, water: 0.4}
+    t1: {radius: 9.0, depth: 10.0, water: 0.4}
