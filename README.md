@@ -1,4 +1,12 @@
-<img width="1820" height="832" alt="degisim_haritasi" src="https://github.com/user-attachments/assets/2198f401-e72a-4703-bb89-165cb569efb1" />
+
+
+<img width="1149" height="1042" alt="Obruk_İzleme_Gazebo_t0" src="https://github.com/user-attachments/assets/0428337b-ba16-4377-8a8c-628f959bcf74" />
+
+
+
+<img width="1265" height="1049" alt="Obruk_İzleme_Gazebo_t1" src="https://github.com/user-attachments/assets/34524d68-a3fc-4b67-ba15-7fb47c353ddc" />
+
+
 [README.md](https://github.com/user-attachments/files/36059686/README.md)
 # obruk_izleme: Konya Ovası Obruk İzleme (ROS 2 Humble + Gazebo + ArduPilot SITL)
 
@@ -12,6 +20,12 @@ Bir İHA, Konya Ovası'nda riskli bir alanı (yol, isale hattı, yerleşim çevr
 | Yükselme (dolgu, saman balyası) | Pozitif değişim | Yalnız bilgi, alarm yok |
 
 Çıktılar AFAD ve belediye CBS'sine doğrudan aktarılabilir: `rapor.json`, `tespitler.geojson` (WGS84 poligonlar) ve `degisim_haritasi.png`.
+
+
+
+<img width="1820" height="832" alt="degisim_haritasi" src="https://github.com/user-attachments/assets/2198f401-e72a-4703-bb89-165cb569efb1" />
+
+
 
 ## Mimari
 
