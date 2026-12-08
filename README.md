@@ -1,5 +1,4 @@
 <img width="1820" height="832" alt="degisim_haritasi" src="https://github.com/user-attachments/assets/2198f401-e72a-4703-bb89-165cb569efb1" />
-<img width="1820" height="832" alt="degisim_haritasi" src="https://github.com/user-attachments/assets/29b412b2-3704-4f84-9be1-9c18c8604628" />
 [README.md](https://github.com/user-attachments/files/36059686/README.md)
 # obruk_izleme: Konya Ovası Obruk İzleme (ROS 2 Humble + Gazebo + ArduPilot SITL)
 
